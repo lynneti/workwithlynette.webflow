@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+
+# Claude Code settings
+.claude/
+
+# VS Code workspace file
+/Portfolio 2.0.code-workspace
+
+# backups kept locally while redesigning
+*-old.html
+projects/generative-plugins-ontario-style.html
+
+# loose images in the root folder that no page uses
+# (pages load their own copies from images/; checked 2026-10-19)
+/1.png
+/2.png
+/3.png
+/4.png
+/5.png
+/6.png
+/7.png
+/Frame 9.png
+/Frame 11.png
+/Frame 12.png
+/Frame 13.png
+/Frame 14.png
+/Frame 15.png
+/Frame 15-1.png
+/Screenshot 2026-03-03 at 12.54.57 AM.png
+/Screenshot 2026-03-03 at 12.57.58 AM.png
+/Screenshot 2026-03-03 at 2.52.04 AM.png
+/after.png
+/china mobile_hero.png
+/example 101.png
+/haha.png

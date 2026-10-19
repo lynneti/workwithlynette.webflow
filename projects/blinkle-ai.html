@@ -65,34 +65,101 @@
       body {
         margin: 0;
         background-color: #fff;
+        -webkit-font-smoothing: antialiased; /* same text rendering as the D.design page */
+        -moz-osx-font-smoothing: grayscale;
       }
 
-      /* ---- Hero ---- */
-      .ontario-hero {
-        width: 100%;
-        aspect-ratio: 1451 / 420;
+      /* ---- Page header: same as generative-plugins.html and ontario-service-design.html ---- */
+      .cs-head {
+        margin-bottom: 75px;
+        color: #1a1a1a;
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 18px;
+      }
+      .cs-head .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: auto;
+        color: #4d4d4d;
+        font-size: 14px;
+        line-height: 24px;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .cs-head .back:hover,
+      .cs-head .back:focus-visible {
+        color: #000;
+      }
+      .cs-head .back span {
+        transition: transform 0.25s ease;
+      }
+      .cs-head .back:hover span {
+        transform: translateX(-3px);
+      }
+      .cs-hero {
+        margin: 36px 0 0;
+        aspect-ratio: 1451 / 420; /* same crop the page used before */
         overflow: hidden;
         background: #000;
-        display: block;
       }
-      .ontario-hero img {
+      .cs-hero img {
+        display: block;
         width: 100%;
         height: 100%;
+        margin: 0;
         object-fit: cover;
-        display: block;
+      }
+      .cs-title {
+        margin: 26px 0 0;
+        color: #1a1a1a;
+        font-family: inherit;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 48px;
+      }
+      .cs-lede {
+        margin: 17px 0 0;
+        color: #4d4d4d;
+        font-size: 15.9px;
+        line-height: 24px;
+      }
+      .cs-meta {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin: 25px 0 0;
+        padding-top: 28px;
+        border-top: 1px solid #d9d9d9;
+        text-align: center;
+      }
+      .cs-meta dt {
+        color: #666;
+        font-size: 10.5px;
+        font-weight: 400;
+        line-height: 14px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .cs-meta dd {
+        margin: 0;
+        line-height: 24px;
+      }
+      .cs-meta dt + dd {
+        margin-top: 1px;
       }
 
       /* ---- Content wrapper ---- */
       .ontario-layout {
         width: 100%;
-        max-width: 960px;
+        max-width: 1008px; /* 880px column after padding, like the other case studies */
         margin: 0 auto;
         min-height: 100vh;
       }
 
       /* ---- Content ---- */
       .ontario-content {
-        padding: 48px 64px 100px;
+        padding: 36px 64px 100px;
         box-sizing: border-box;
       }
 
@@ -123,9 +190,9 @@
       }
       .slide-title {
         margin: 0;
-        font-family: "DM Serif Display", serif;
+        font-family: "Inter", sans-serif;
         font-size: clamp(18px, 2vw, 26px);
-        font-weight: 400;
+        font-weight: 600;
         color: #111;
         line-height: 1.3;
       }
@@ -185,6 +252,7 @@
         border: 1px solid #ccc;
         background: none;
         cursor: pointer;
+        font-family: "Inter", sans-serif;
         font-size: 18px;
         line-height: 1;
         color: #888;
@@ -204,32 +272,6 @@
         margin-bottom: 0;
       }
 
-      /* ---- Metadata row ---- */
-      .ontario-meta {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 32px;
-        margin-bottom: 80px;
-        padding-bottom: 48px;
-        border-bottom: 1px solid #e5e5e5;
-      }
-      .ontario-meta-label {
-        font-family: "Inter", sans-serif;
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #888;
-        margin-bottom: 10px;
-      }
-      .ontario-meta-value {
-        font-family: "Inter", sans-serif;
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 1.9;
-        color: #111;
-      }
-
       /* ---- Content sections ---- */
       .ontario-section {
         margin-bottom: 100px;
@@ -243,18 +285,18 @@
         margin-bottom: 16px;
       }
       .ontario-section-heading {
-        font-family: "DM Serif Display", serif;
+        font-family: "Inter", sans-serif;
         font-size: clamp(22px, 2.8vw, 38px);
-        font-weight: 400;
+        font-weight: 700;
         line-height: 1.2;
         color: #111;
         margin: 0 0 40px;
         max-width: 750px;
       }
       .ontario-section-subheading {
-        font-family: "DM Serif Display", serif;
+        font-family: "Inter", sans-serif;
         font-size: clamp(18px, 1.8vw, 24px);
-        font-weight: 400;
+        font-weight: 600;
         line-height: 1.3;
         color: #111;
         margin: 40px 0 16px;
@@ -323,9 +365,9 @@
         align-items: start;
       }
       .ontario-sysctx-heading {
-        font-family: "DM Serif Display", serif;
+        font-family: "Inter", sans-serif;
         font-size: clamp(28px, 3.2vw, 52px);
-        font-weight: 400;
+        font-weight: 700;
         line-height: 1.15;
         letter-spacing: -0.02em;
         color: #111;
@@ -423,10 +465,7 @@
           max-width: 100%;
         }
         .ontario-content {
-          padding: 40px 24px 80px;
-        }
-        .ontario-meta {
-          grid-template-columns: repeat(2, 1fr);
+          padding: 36px 24px 80px;
         }
         .ontario-sysctx-layout {
           grid-template-columns: 1fr;
@@ -434,12 +473,24 @@
         }
       }
       @media (max-width: 767px) {
-        .ontario-meta {
-          grid-template-columns: 1fr 1fr;
-          gap: 20px;
-        }
         .ontario-img-grid {
           grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 720px) {
+        .ontario-content {
+          padding-top: 24px;
+        }
+        .cs-hero {
+          margin-top: 24px;
+        }
+        .cs-title {
+          font-size: 32px;
+          line-height: 38px;
+        }
+        .cs-meta {
+          grid-template-columns: repeat(2, 1fr);
+          row-gap: 20px;
         }
       }
 
@@ -509,92 +560,45 @@
         width: 18px;
       }
     </style>
+    <!-- Hidden while the new site design is in progress: only the navbar shows.
+         Delete this <style> block to bring the page back. -->
   </head>
   <body id="top">
-    <!-- ==================== NAV ==================== -->
-    <div class="navbar-logo-left">
-      <div
-        data-animation="default"
-        data-collapse="medium"
-        data-duration="400"
-        data-easing="ease"
-        data-easing2="ease"
-        role="banner"
-        class="navbar-logo-left-container shadow-three w-nav"
-      >
-        <div class="container-8">
-          <div class="navbar-wrapper">
-            <a href="../index.html" class="navbar-brand w-nav-brand">
-              <div class="text-block-25">SHEN</div>
-            </a>
-            <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
-              <ul role="list" class="nav-menu-two w-list-unstyled">
-                <li class="list-item-2">
-                  <a href="../index.html" class="nav-link-6">Home</a>
-                </li>
-                <li class="list-item-2">
-                  <a href="../index.html" class="nav-link-6">Work</a>
-                </li>
-                <li class="list-item-2">
-                  <a href="#" class="nav-link-6">Playground</a>
-                </li>
-                <li class="list-item-2">
-                  <a
-                    href="../documents/design-resume-uxui.pdf"
-                    target="_blank"
-                    class="nav-link-6"
-                    >Resume</a
-                  >
-                </li>
-              </ul>
-            </nav>
-            <div class="menu-button-2 w-nav-button">
-              <div class="w-icon-nav-menu"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== HERO IMAGE ==================== -->
-    <section class="ontario-hero">
-      <img
-        src="../images/blinkle-hero-image.png"
-        alt="Blinkle AI project hero"
-      />
-    </section>
-
     <!-- ==================== MAIN LAYOUT ==================== -->
     <div class="ontario-layout">
       <!-- CONTENT -->
       <div class="ontario-content">
-        <!-- METADATA ROW -->
-        <div class="ontario-meta">
-          <div>
-            <div class="ontario-meta-label fade-up">Role</div>
-            <div class="ontario-meta-value fade-up" data-delay="100">UX/UI Designer</div>
-          </div>
-          <div>
-            <div class="ontario-meta-label fade-up">Type</div>
-            <div class="ontario-meta-value fade-up" data-delay="100">
-              0→1 Product<br />
-              B2B SaaS<br />
-              Web Design
+        <!-- PAGE HEADER (same as the other case studies) -->
+        <header class="cs-head">
+          <a class="back" href="../index.html"><span aria-hidden="true">←</span> Back</a>
+          <figure class="cs-hero">
+            <img src="../images/blinkle-hero-image.png" alt="Blinkle AI project hero" />
+          </figure>
+          <h1 class="cs-title">Blinkle AI</h1>
+          <p class="cs-lede">AI · Landing Page Redesign · Onboarding</p>
+          <dl class="cs-meta">
+            <div>
+              <dt>Role</dt>
+              <dd>UX/UI Designer</dd>
             </div>
-          </div>
-          <div>
-            <div class="ontario-meta-label fade-up">Project Highlights</div>
-            <div class="ontario-meta-value fade-up" data-delay="100">
-              Product Strategy<br />
-              Interaction Design<br />
-              Prototyping
+            <div>
+              <dt>Type</dt>
+              <dd>0→1 Product</dd>
+              <dd>B2B SaaS</dd>
+              <dd>Web Design</dd>
             </div>
-          </div>
-          <div>
-            <div class="ontario-meta-label fade-up">Tools</div>
-            <div class="ontario-meta-value fade-up" data-delay="100">Figma</div>
-          </div>
-        </div>
+            <div>
+              <dt>Project Highlights</dt>
+              <dd>Product Strategy</dd>
+              <dd>Interaction Design</dd>
+              <dd>Prototyping</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Figma</dd>
+            </div>
+          </dl>
+        </header>
 
         <!-- OVERVIEW SECTION -->
         <div class="ontario-section" id="overview">
@@ -636,9 +640,9 @@
             class="fade-up"
             data-delay="100"
             style="
-              font-family: &quot;DM Serif Display&quot;, serif;
+              font-family: &quot;Inter&quot;, sans-serif;
               font-size: clamp(24px, 3vw, 40px);
-              font-weight: 400;
+              font-weight: 700;
               color: #111;
               margin: 0 0 40px;
               line-height: 1.2;

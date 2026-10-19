@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Generative Plug-ins · Lynette Shen</title>
+    <meta content="Generative Plug-ins · Lynette Shen" property="og:title" />
+    <meta content="Generative Plug-ins · Lynette Shen" property="twitter:title" />
+    <meta content="Shipped from Alibaba Design. Now lives inside D.design." name="description" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link href="../images/favicon.svg" rel="shortcut icon" type="image/x-icon" />
+    <link href="../images/webclip.png" rel="apple-touch-icon" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Generative Plug-ins case study — layout from "Portfolio 2.0/generative plug-in case study.png"
+         (1280px artboard, 880px content column). Spacing follows the design. */
+      :root {
+        --col: 880px;
+        --text: #1a1a1a;
+        --muted: #4d4d4d;
+        --label: #666;
+        --rule: #d9d9d9;
+      }
+
+      @view-transition {
+        navigation: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background: #fff;
+      }
+
+      body {
+        color: var(--text);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 18px;
+        -webkit-font-smoothing: antialiased;
+        font-synthesis: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .cs {
+        width: min(var(--col), 100% - 32px);
+        margin-inline: auto;
+        padding: 96px 0 202px;
+      }
+
+      .back {
+        position: absolute;
+        top: 36px;
+        left: max(16px, (100% - var(--col)) / 2);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 24px;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .back:hover,
+      .back:focus-visible {
+        color: #000;
+      }
+      .back span {
+        transition: transform 0.25s ease;
+      }
+      .back:hover span {
+        transform: translateX(-3px);
+      }
+
+      /* ---- Headings & text ---- */
+      h1 {
+        margin-top: 26px;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 48px;
+      }
+      h2 {
+        margin-top: 78px;
+        color: #000;
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 43px;
+      }
+      h3 {
+        margin-top: 30px;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 29px;
+      }
+      p,
+      ul {
+        margin-top: 18px;
+      }
+      ul {
+        margin-right: -8px; /* the longest design lines run to the column edge; keep them on one line */
+        padding-left: 25px;
+      }
+      strong {
+        font-weight: 700;
+      }
+      .lede {
+        margin-top: 17px;
+        color: var(--muted);
+        font-size: 15.9px;
+        line-height: 24px;
+      }
+      .lede a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1px;
+      }
+      .lede a:hover {
+        color: #000;
+      }
+
+      .shot {
+        margin-top: 30px;
+      }
+      .shot img {
+        width: 100%;
+      }
+
+      /* ---- Meta row ---- */
+      .meta {
+        display: grid;
+        grid-template-columns: 130fr 251fr 130fr 234fr 135fr;
+        margin-top: 25px;
+        padding-top: 28px;
+        border-top: 1px solid var(--rule);
+        text-align: center;
+      }
+      .meta dt {
+        color: var(--label);
+        font-size: 10.5px;
+        line-height: 14px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .meta dd {
+        line-height: 24px;
+      }
+      .meta dt + dd {
+        margin-top: 1px;
+      }
+
+      /* ---- Overview ---- */
+      .overview h2 {
+        margin-top: 75px;
+      }
+      .overview .shot {
+        position: relative;
+        width: 780px;
+        max-width: 100%;
+        margin: 29px auto 0;
+      }
+      .overview .shot video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 780 / 442; /* same frame as the screenshot it replaced */
+        object-fit: cover;
+        border-radius: 24px; /* same as the JTBD board */
+        background: #f7f7f7;
+      }
+      /* no native play button over the video (Safari shows one when it holds back autoplay) */
+      .overview .shot video::-webkit-media-controls-start-playback-button {
+        display: none !important;
+        -webkit-appearance: none;
+      }
+      .overview .shot video::-webkit-media-controls {
+        display: none !important;
+      }
+      /* white ring over the video's edge: hides the dark line browsers draw around a video */
+      .overview .shot::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: 25px;
+        box-shadow: inset 0 0 0 3px #fff;
+        pointer-events: none;
+      }
+      @media (max-width: 640px) {
+        .overview .shot video {
+          border-radius: 16px;
+        }
+        .overview .shot::after {
+          border-radius: 17px;
+        }
+      }
+      .overview .shot + p {
+        margin-top: 32px;
+      }
+      .question {
+        margin-top: 33px;
+        padding: 0 0 14px 22px;
+        border-left: 3px solid #000;
+      }
+      .question small {
+        display: block;
+        color: var(--label);
+        font-size: 10.5px;
+        line-height: 12px;
+        text-transform: uppercase;
+      }
+      .question p {
+        margin-top: 17px;
+        font-size: 19.9px;
+        line-height: 25px;
+      }
+      .question + p {
+        margin-top: 31px;
+      }
+
+      /* ---- What did I work on ---- */
+      .work-cols {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 42.5px;
+        margin-top: 29px;
+      }
+      .work-cols h3 {
+        margin-top: 14px;
+        font-size: 15px;
+        line-height: 18px;
+      }
+      .work-cols ul {
+        margin-top: 15px;
+      }
+
+      /* ---- Components, Guardrails, System ---- */
+      .system h2 {
+        margin-top: 116px;
+      }
+      .indent {
+        margin-top: 29px;
+        padding-left: 16.5px;
+      }
+      .indent .gap {
+        margin-top: 30px;
+      }
+      .system .shot {
+        margin-top: 35px;
+      }
+      .system h3 + p {
+        margin-top: 29px;
+      }
+      .system p + .shot {
+        margin-top: 30px;
+      }
+      .system .shot + p {
+        margin-top: 28px;
+      }
+      .system .shot + h3 {
+        margin-top: 28px;
+      }
+      .system .picks {
+        width: 789px;
+        max-width: calc(100% - 45px);
+        margin: 29px 0 0 45px;
+      }
+      .system .must {
+        margin-top: 31px;
+      }
+      .system .must + p {
+        margin-top: 29px;
+      }
+      .system .must + p + ul {
+        margin-top: 31px;
+      }
+      .system .picks-title {
+        margin-top: 79px;
+      }
+
+      /* ---- Task View ---- */
+      .task h2 {
+        margin-top: 164px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 436px 1fr;
+        column-gap: 89px;
+        align-items: start;
+        margin-top: 41px;
+      }
+      .split-text {
+        max-width: 307px; /* reproduces the design's line breaks */
+      }
+      .split-text ul {
+        margin-right: 0;
+      }
+      .split-text h3 {
+        margin-top: 0;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 24px;
+      }
+      .split-text h3 + p {
+        margin-top: 10px;
+      }
+      .split-text p + h3 {
+        margin-top: 9px;
+      }
+
+      /* ---- More Vibecoding ---- */
+      .vibe h2 {
+        margin-top: 114px;
+      }
+      .vibe .shot {
+        margin-top: 50px;
+      }
+
+      /* ===== JTBD BOARD (self-contained; everything is scoped under .jtbd) ===== */
+      .jtbd {
+        --grid: #d9dbe3;
+        --bg: #eceef3;
+        --yellow: #fcf0a3;
+        --blue: #a9d4f7;
+        --gold: #f5d152;
+        --ink: #111;
+        --muted: #6b6f7b;
+        position: relative;
+        width: 100%;
+        max-width: 1760px;
+        margin: 0 auto;
+        border-radius: 24px;
+        overflow: hidden;
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 60px 60px;
+        font-family: "Poppins", system-ui, sans-serif;
+        line-height: normal; /* don't inherit the page's fixed 18px body line-height */
+        color: var(--ink);
+        touch-action: none;
+        user-select: none;
+        cursor: grab;
+      }
+      .jtbd.is-panning { cursor: grabbing; }
+      .jtbd * { box-sizing: border-box; }
+
+      .jtbd-canvas {
+        position: absolute;
+        left: 0; top: 0;
+        width: 1260px;
+        height: 1300px;
+        transform-origin: 0 0;
+      }
+
+      .jtbd-label {
+        position: absolute; left: 40px; top: 30px;
+        font-size: 15px; font-weight: 600; letter-spacing: .14em;
+        color: var(--muted); text-transform: uppercase;
+      }
+
+      .jtbd-group {
+        position: absolute;
+        border: 2px dashed #b9bcc8;
+        border-radius: 18px;
+      }
+      .jtbd-group h4 {
+        margin: 0; padding: 22px 16px;
+        font-size: 16px; font-weight: 600;
+      }
+
+      .jtbd-drag {
+        position: absolute;
+        cursor: grab;
+        transition: box-shadow .15s ease;
+      }
+      .jtbd-drag.is-dragging {
+        cursor: grabbing;
+        box-shadow: 0 14px 30px rgba(0,0,0,.18) !important;
+        z-index: 50;
+      }
+
+      .jtbd-sticky {
+        padding: 16px 18px;
+        font-size: 16px; line-height: 1.45; font-weight: 500;
+        box-shadow: 0 3px 8px rgba(0,0,0,.08);
+      }
+      .jtbd-sticky.yellow { background: var(--yellow); }
+      .jtbd-sticky.white  { background: #fff; }
+      .jtbd-sticky.blue   { background: var(--blue); }
+
+      .jtbd-pill {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px; font-weight: 700; letter-spacing: .12em;
+        text-transform: uppercase;
+        background: var(--ink); color: #fff;
+      }
+
+      .jtbd-job {
+        background: #000; color: #fff;
+        border-radius: 18px;
+        padding: 28px 32px;
+        box-shadow: 0 6px 20px rgba(0,0,0,.18);
+      }
+      .jtbd-job .jtbd-pill { background: #fff; color: #000; }
+      .jtbd-job p {
+        margin: 22px 0 0;
+        font-size: 27px; line-height: 1.6; font-weight: 400;
+      }
+      .jtbd-job u {
+        font-weight: 700;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 6px;
+      }
+
+      .jtbd-card {
+        padding: 24px;
+        font-size: 18px; line-height: 1.55;
+        box-shadow: 0 3px 10px rgba(0,0,0,.08);
+      }
+      .jtbd-card p { margin: 16px 0 0; }
+      .jtbd-card.blue  { background: var(--blue); }
+      .jtbd-card.white { background: #fff; }
+      .jtbd-card.gold  { background: var(--gold); }
+
+      .jtbd-qa {
+        background: #fff; padding: 24px;
+        box-shadow: 0 3px 10px rgba(0,0,0,.08);
+      }
+      .jtbd-qa h5 { margin: 0; font-size: 22px; font-weight: 700; }
+      .jtbd-qa small { display: block; margin: 6px 0 14px; color: var(--muted); font-size: 13px; }
+      .jtbd-qa ul { margin: 0; padding: 0; list-style: none; }
+      .jtbd-qa li { font-size: 16px; line-height: 1.5; margin-bottom: 12px; }
+
+      .jtbd-zoom {
+        position: absolute; right: 20px; bottom: 20px; z-index: 100;
+        display: flex; align-items: center; gap: 4px;
+        background: #fff; border-radius: 16px;
+        padding: 8px 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.1);
+        cursor: default;
+      }
+      .jtbd-zoom button {
+        border: 0; background: transparent; cursor: pointer;
+        font: 600 18px "Poppins", sans-serif; color: var(--ink);
+        padding: 6px 12px; border-radius: 10px;
+      }
+      .jtbd-zoom button:hover { background: #f0f1f5; }
+      .jtbd-zoom span {
+        min-width: 56px; text-align: center;
+        font-size: 16px; color: var(--muted);
+      }
+
+      @media (max-width: 640px) {
+        .jtbd { border-radius: 16px; }
+        .jtbd-zoom { right: 10px; bottom: 10px; padding: 4px 6px; }
+        .jtbd-zoom button { font-size: 15px; padding: 4px 8px; }
+        .jtbd-zoom span { font-size: 13px; min-width: 44px; }
+      }
+
+      /* ---- Narrow screens ---- */
+      @media (max-width: 900px) {
+        .split {
+          grid-template-columns: 1fr;
+          row-gap: 32px;
+        }
+        .split-text {
+          max-width: none;
+        }
+        .system .picks {
+          margin-left: 0;
+          max-width: 100%;
+        }
+      }
+      @media (max-width: 720px) {
+        .cs {
+          padding-top: 72px;
+          padding-bottom: 120px;
+        }
+        .back {
+          top: 24px;
+        }
+        h1 {
+          font-size: 32px;
+          line-height: 38px;
+        }
+        h2,
+        .overview h2,
+        .system h2,
+        .task h2,
+        .vibe h2 {
+          margin-top: 64px;
+          font-size: 28px;
+          line-height: 34px;
+        }
+        h3 {
+          font-size: 20px;
+          line-height: 24px;
+        }
+        .meta {
+          grid-template-columns: repeat(2, 1fr);
+          row-gap: 20px;
+        }
+        .work-cols {
+          grid-template-columns: 1fr;
+          row-gap: 40px;
+        }
+        .work-cols img {
+          width: 100%;
+        }
+        .indent {
+          padding-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="back" href="../index.html"><span aria-hidden="true">←</span> Back</a>
+
+    <main class="cs">
+      <figure class="shot hero" style="margin-top: 0">
+        <img
+          src="../images/generative-plugins/hero.jpg"
+          width="880"
+          height="410"
+          alt="D.design canvas with the plug-in panel open: Avatar, Multiple Angles Generator, Dither and Hand Gesture Interaction, above the canvas toolbar"
+        />
+      </figure>
+
+      <h1>Generative Plug-ins</h1>
+      <p class="lede">
+        Shipped from Alibaba Design. Now lives inside <a href="https://d.design" target="_blank" rel="noopener">D.design</a>
+      </p>
+
+      <dl class="meta">
+        <div>
+          <dt>My role</dt>
+          <dd>Design Intern</dd>
+        </div>
+        <div>
+          <dt>Project highlights</dt>
+          <dd>Design guardrails</dd>
+          <dd>Components</dd>
+          <dd>User Research</dd>
+        </div>
+        <div>
+          <dt>Team</dt>
+          <dd>2 Designers</dd>
+          <dd>1 Engineer</dd>
+          <dd>1 PM</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>2 months</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>Figma</dd>
+          <dd>Qwen 3.8</dd>
+        </div>
+      </dl>
+
+      <section class="overview">
+        <h2>Overview</h2>
+        <figure class="shot">
+          <video
+            src="../videos/duiyou-plugin-loop.mp4"
+            poster="../images/generative-plugins/overview-poster.jpg"
+            width="780"
+            height="442"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-label="Asking D.design for a diffuse gradient generator: the plug-in panel is generated, tuned and placed on the canvas, followed by more generated plug-ins"
+          ></video>
+        </figure>
+        <p>With the rise of AI and growing design demands, basic canvas tools are starting to <strong>fall behind.</strong></p>
+        <p>
+          Generative plugins turn ideas into lightweight tools that live inside the canvas, handling high-frequency tasks and
+          closing the gap between prompting and designing.
+        </p>
+        <blockquote class="question">
+          <small>The question I was answering</small>
+          <p>How Might We Balance AI’s Capability And Different Ideas Under A Limited Budget?</p>
+        </blockquote>
+        <p>Earlier, at P0, I benchmarked Figma and Claude Code plugins to view their solution both on function and design.</p>
+      </section>
+
+      <section class="work">
+        <h2>What did I work on</h2>
+        <div class="work-cols">
+          <div>
+            <img
+              src="../images/generative-plugins/work-research.png"
+              width="265"
+              height="316"
+              alt="HMW: balance AI’s capability and different ideas under a limited budget?"
+              loading="lazy"
+            />
+            <h3>User Research</h3>
+            <ul>
+              <li>Market research, Must haves, JTBD</li>
+              <li>Interviews with enterprise team &amp;users</li>
+            </ul>
+          </div>
+          <div>
+            <img
+              src="../images/generative-plugins/work-components.png"
+              width="265"
+              height="316"
+              alt="Plug-in main panel frame annotated with its parts: input, preview, control and action"
+              loading="lazy"
+            />
+            <h3>Components, Guardrails, System</h3>
+            <ul>
+              <li>Defined frames for plug-in’s Main Panel</li>
+              <li>Audit component’s feasibility</li>
+              <li>Setting up guardrails for AI</li>
+            </ul>
+          </div>
+          <div>
+            <img
+              src="../images/generative-plugins/work-feature.jpg"
+              width="265"
+              height="316"
+              alt="Task view listing past plug-in runs with their status and run time"
+              loading="lazy"
+            />
+            <h3>0-1 Feature Design + &nbsp;Vibe coding</h3>
+            <ul>
+              <li>Fixed a testing pain point: slow retrieval of past outputs</li>
+              <li>Built 10 official plug-ins;</li>
+              <li>Vibecoded 20+ &nbsp;for content population</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="system">
+        <h2>Components, Guardrails, System</h2>
+        <h3>Research</h3>
+        <div class="indent">
+          <p>I was tasked to design the <strong>control panel</strong> for plug-ins, as well as defining the P0 stage of plug-ins.</p>
+          <p>
+            Before diving in to the design , i asked three things :<br />
+            what are the user needs? what are the plug-ins should be shipped? what are we capable to build?
+          </p>
+          <p class="gap">
+            Understanding users for d.design in general was my first approach, By conducting 14 questions with participant
+            from Marketing team and Development. In ordering to provide a better user experience, Plug-ins must be set with
+            certain principles in multiple ways.
+          </p>
+        </div>
+        <figure class="shot">
+          <!-- ===== JTBD BOARD START ===== -->
+          <div class="jtbd" id="jtbd">
+            <div class="jtbd-canvas">
+
+              <div class="jtbd-label">Boring, repetitive, has to be done · Drag to rearrange</div>
+
+              <div class="jtbd-group" style="left:40px;top:70px;width:415px;height:435px"><h4>Many versions of one thing</h4></div>
+              <div class="jtbd-group" style="left:475px;top:70px;width:363px;height:435px"><h4>Same design, every size</h4></div>
+              <div class="jtbd-group" style="left:857px;top:70px;width:361px;height:435px"><h4>Batch clean-up</h4></div>
+
+              <!-- Many versions of one thing -->
+              <div class="jtbd-drag jtbd-sticky yellow" data-x="55"  data-y="165" data-r="-3" style="width:178px;height:145px">Put the same logo on twenty different materials.</div>
+              <div class="jtbd-drag jtbd-sticky yellow" data-x="248" data-y="135" data-r="2"  style="width:178px;height:145px">Change the outfit on one IP character for every campaign.</div>
+              <div class="jtbd-drag jtbd-sticky yellow" data-x="88"  data-y="335" data-r="2"  style="width:172px;height:142px">Recolor the same poster for each holiday.</div>
+              <div class="jtbd-drag jtbd-sticky yellow" data-x="258" data-y="315" data-r="-2" style="width:178px;height:142px">Turn one front view into six product angles.</div>
+
+              <!-- Same design, every size -->
+              <div class="jtbd-drag jtbd-sticky white" data-x="505" data-y="150" data-r="2"  style="width:155px;height:140px">Resize one key visual into every banner size.</div>
+              <div class="jtbd-drag jtbd-sticky white" data-x="655" data-y="205" data-r="-2" style="width:152px;height:140px">Export every asset again in each format and size.</div>
+              <div class="jtbd-drag jtbd-sticky white" data-x="548" data-y="345" data-r="-3" style="width:155px;height:140px">Retype the same headline into every layout.</div>
+
+              <!-- Batch clean-up -->
+              <div class="jtbd-drag jtbd-sticky blue" data-x="880"  data-y="222" data-r="3"  style="width:150px;height:138px">Match a batch of images to the brand colors.</div>
+              <div class="jtbd-drag jtbd-sticky blue" data-x="1030" data-y="140" data-r="-3" style="width:152px;height:160px">Cut out each product and swap the background, SKU by SKU.</div>
+              <div class="jtbd-drag jtbd-sticky blue" data-x="1005" data-y="340" data-r="2"  style="width:152px;height:140px">Rename and sort a folder of generated images.</div>
+
+              <!-- Job statement -->
+              <div class="jtbd-drag jtbd-job" data-x="12" data-y="532" data-r="0" style="width:1180px">
+                <span class="jtbd-pill">Job statement</span>
+                <p><u>When</u> I have to produce many variations of the same subject, <u>I want to</u> control the final result myself, <u>so I can</u> reach a result I like quickly, <u>without</u> chatting and waiting on repeated rounds.</p>
+              </div>
+
+              <!-- Achieve / Avoid / In the way -->
+              <div class="jtbd-drag jtbd-card blue" data-x="40" data-y="805" data-r="-0.6" style="width:575px">
+                <span class="jtbd-pill">Wants to achieve</span>
+                <p>Many variations of one subject, such as an IP character or a logo, each matching the designer's own judgment.</p>
+              </div>
+              <div class="jtbd-drag jtbd-card white" data-x="645" data-y="805" data-r="0.6" style="width:575px">
+                <span class="jtbd-pill">Wants to avoid</span>
+                <p>Repeated chat rounds, waiting on the model, token spend with no ceiling, re-rolling.</p>
+              </div>
+              <div class="jtbd-drag jtbd-card gold" data-x="40" data-y="990" data-r="0.6" style="width:575px">
+                <span class="jtbd-pill">What gets in the way</span>
+                <p>Every change means generating again. Choosing the right output takes design experience.</p>
+              </div>
+
+              <!-- Q&A -->
+              <div class="jtbd-drag jtbd-qa" data-x="755" data-y="990" data-r="-1" style="width:355px">
+                <h5>Q&amp;A</h5>
+                <small>Interview guide · 14 questions</small>
+                <ul>
+                  <li>Which parameter do you usually start with, and why?</li>
+                  <li>Last time you overshot, what did you do?</li>
+                  <li>After a result is done, what do you still go back and change?</li>
+                </ul>
+              </div>
+
+            </div>
+
+            <div class="jtbd-zoom">
+              <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+              <span class="jtbd-zoom-val">100%</span>
+              <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+              <button type="button" data-zoom="reset">Reset</button>
+            </div>
+          </div>
+          <!-- ===== JTBD BOARD END ===== -->
+        </figure>
+
+        <h3>Setting up the base</h3>
+        <p>To lower cognitive, I preset the base of the control panel</p>
+        <p>By looking at the workflow of user completing a repetitive tasks. I designed three fields to be base of the panel:</p>
+        <figure class="shot">
+          <img
+            src="../images/generative-plugins/base-panel.png"
+            width="880"
+            height="590"
+            alt="Dither Effect plug-in panel beside its three base fields: Input / Preview, Control, and Action"
+            loading="lazy"
+          />
+        </figure>
+        <p>*** With different prompts, AI could generate differently:</p>
+        <figure class="shot">
+          <img
+            src="../images/generative-plugins/prompt-variants.jpg"
+            width="880"
+            height="243"
+            alt="Three generated panels: a diffuse gradient generator with colour stops, an angle picker, and preview / place on canvas buttons"
+            loading="lazy"
+          />
+        </figure>
+
+        <h3>Scoping into fields</h3>
+        <p>
+          <strong>What to pick?:</strong> There are many components that could go into user contorl: slider, number input,
+          dropdown, toggle, color picker, radio group.... But what should be prioritize in the generation?
+        </p>
+        <p>
+          Instead of deciding one by one, I used must-have filter to designed and identify what are the suitable components in
+          the design system.
+        </p>
+
+        <h3 class="must">Must Haves</h3>
+        <p>From users, These should box the components, making them suitable:</p>
+        <ul>
+          <li>Local-only controls: to save tokens, controls never call AI.</li>
+          <li>Live preview: to stop waiting on the model, changes show in the panel right away.</li>
+          <li>Presets with a way back: to help anyone pick well, every parameter starts with a default and a range, and can return to it.</li>
+          <li>Drag or type: to get close fast and exact when it matters, a slider and a number field are one control.</li>
+          <li>Plain names: to read a panel without a manual, a parameter is named for what changes on screen.</li>
+          <li>One commit: to avoid re-rolling, tune by hand and send to the canvas once.</li>
+        </ul>
+
+        <h3 class="picks-title">My Picks:</h3>
+        <figure class="picks">
+          <img
+            src="../images/generative-plugins/my-picks.png"
+            width="789"
+            height="327"
+            alt="The chosen components: slider, dropdown, colour picker, number input and toggle"
+            loading="lazy"
+          />
+        </figure>
+      </section>
+
+      <section class="task">
+        <h2>Task View</h2>
+        <div class="split">
+          <img
+            src="../images/generative-plugins/task-view.jpg"
+            width="436"
+            height="443"
+            alt="Task tab inside the plug-in panel listing past runs, each with time, run time and a success or failure status"
+            loading="lazy"
+          />
+          <div class="split-text">
+            <h3>Problem:</h3>
+            <p>
+              When testing plug-ins, team members kept going back to the project bar, or back into the chat to copy the prompt,
+              just to run a second pass on an image.
+            </p>
+            <p>
+              same goes to user: &nbsp;<strong>once a user loses the conversation, they lose everything generated in it.</strong>
+              Outputs have no home outside the chat.
+            </p>
+            <h3>Solution:</h3>
+            <p>I proposed a history tracker that lives inside plug-in.</p>
+            <p>After discussing with the PM and UX designer, the features were set as:</p>
+            <ul>
+              <li>A closed loop in the workflow, with more ways to get outputs back</li>
+              <li>Record time, tool run time and status</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="vibe">
+        <h2>More Vibecoding...</h2>
+        <figure class="shot">
+          <img
+            src="../images/generative-plugins/vibecoding.jpg"
+            width="880"
+            height="545"
+            alt="Plug-in library in D.design with more than twenty vibecoded plug-ins, and the Avatar plug-in card: strike a pose, AI generates correspondingly"
+            loading="lazy"
+          />
+        </figure>
+      </section>
+    </main>
+
+    <script>
+      // Overview video: start it from script in case the browser skipped autoplay,
+      // and again on the first click / tap / key press if that was blocked too.
+      (function () {
+        const video = document.querySelector(".overview video");
+        if (!video) return;
+        video.muted = true;
+        const start = () => {
+          if (video.paused) video.play().catch(() => {});
+        };
+        start();
+        ["click", "touchend", "keydown"].forEach(t => addEventListener(t, start, { once: true, passive: true }));
+      })();
+
+      // JTBD board: drag notes, pan, zoom. Self-contained; only touches #jtbd.
+      (function () {
+        const board  = document.getElementById("jtbd");
+        if (!board) return;
+        const canvas = board.querySelector(".jtbd-canvas");
+        const label  = board.querySelector(".jtbd-zoom-val");
+        const items  = [...board.querySelectorAll(".jtbd-drag")];
+        const CW = 1260, CH = 1300, PAD = 0.94;
+        const TOP_H = 775; // canvas y where the job statement ends
+        const MIN_H = 300; // keeps the board usable on phones
+        const zoomBar = board.querySelector(".jtbd-zoom");
+
+        let fit = 1, scale = 1, panX = 0, panY = 0;
+
+        function place(el, x, y) {
+          el._x = x; el._y = y;
+          el.style.left = x + "px";
+          el.style.top  = y + "px";
+          el.style.transform = "rotate(" + (el.dataset.r || 0) + "deg)";
+        }
+        function resetItems() { items.forEach(el => place(el, +el.dataset.x, +el.dataset.y)); }
+
+        function apply() {
+          canvas.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+          label.textContent = Math.round(scale * 100) + "%";
+        }
+
+        // The frame is half the height of the whole board. It opens on the groups and the
+        // job statement, sized to sit above the zoom bar; the cards below are a drag away.
+        function fitView() {
+          const w = board.clientWidth;
+          const h = Math.max(MIN_H, Math.round((CH * (w * PAD) / CW + w * (1 - PAD)) / 2));
+          board.style.height = h + "px";
+          fit = Math.min((w * PAD) / CW, (zoomBar.offsetTop - 8) / TOP_H);
+          scale = fit;
+          panX = (w - CW * scale) / 2;
+          panY = 0;
+          apply();
+        }
+
+        function zoomAt(newScale, cx, cy) {
+          newScale = Math.min(Math.max(newScale, fit * 0.5), 2.5);
+          panX = cx - (cx - panX) * (newScale / scale);
+          panY = cy - (cy - panY) * (newScale / scale);
+          scale = newScale;
+          apply();
+        }
+
+        // zoom buttons
+        board.querySelector(".jtbd-zoom").addEventListener("pointerdown", e => e.stopPropagation());
+        board.querySelectorAll("[data-zoom]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const cx = board.clientWidth / 2, cy = board.clientHeight / 2;
+            const t = btn.dataset.zoom;
+            if (t === "in")  zoomAt(scale * 1.2, cx, cy);
+            if (t === "out") zoomAt(scale / 1.2, cx, cy);
+            if (t === "reset") { resetItems(); fitView(); }
+          });
+        });
+
+        // ctrl/cmd + wheel (and trackpad pinch) zooms; plain scroll still scrolls the page
+        board.addEventListener("wheel", e => {
+          if (!e.ctrlKey && !e.metaKey) return;
+          e.preventDefault();
+          const r = board.getBoundingClientRect();
+          zoomAt(scale * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e.clientX - r.left, e.clientY - r.top);
+        }, { passive: false });
+
+        // drag items / pan background
+        let mode = null, target = null, sx = 0, sy = 0, ox = 0, oy = 0, z = 10;
+        board.addEventListener("pointerdown", e => {
+          const item = e.target.closest(".jtbd-drag");
+          sx = e.clientX; sy = e.clientY;
+          if (item) {
+            mode = "drag"; target = item;
+            ox = item._x; oy = item._y;
+            item.classList.add("is-dragging");
+            item.style.zIndex = ++z;
+          } else {
+            mode = "pan"; ox = panX; oy = panY;
+            board.classList.add("is-panning");
+          }
+          board.setPointerCapture(e.pointerId);
+        });
+        board.addEventListener("pointermove", e => {
+          if (!mode) return;
+          const dx = e.clientX - sx, dy = e.clientY - sy;
+          if (mode === "drag") place(target, ox + dx / scale, oy + dy / scale);
+          else { panX = ox + dx; panY = oy + dy; apply(); }
+        });
+        function end() {
+          if (target) target.classList.remove("is-dragging");
+          board.classList.remove("is-panning");
+          mode = null; target = null;
+        }
+        board.addEventListener("pointerup", end);
+        board.addEventListener("pointercancel", end);
+
+        resetItems();
+        fitView();
+        window.addEventListener("resize", fitView);
+      })();
+    </script>
+  </body>
+</html>

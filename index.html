@@ -141,6 +141,9 @@
         background: #0068d3;
         color: #fff;
       }
+      .card--vitalis {
+        background: #e8e4ff; /* lavender from the Vitalis app UI */
+      }
 
       /* card layout from "Portfolio 2.0/generative plugin case study.png"; folder layers exported from Figma */
       .folder {
@@ -263,6 +266,19 @@
         transition: transform 0.9s var(--ease);
       }
 
+      /* Vitalis logo: the app icon cut from "Portfolio 2.0/vital 1.png" */
+      .logo-vitalis {
+        position: absolute;
+        left: 105px;
+        top: 128px;
+        width: 140px;
+        height: auto;
+        filter: drop-shadow(0 10px 20px rgba(51, 23, 143, 0.18));
+        pointer-events: none;
+        -webkit-user-drag: none;
+        transition: transform 0.6s var(--spring);
+      }
+
       /* ---- Hover / keyboard focus: the card lifts and its logo moves ---- */
       @media (hover: hover) {
         .card:hover {
@@ -287,6 +303,9 @@
         .card:hover .logo-ontario {
           transform: translateY(-8px) scale(1.04);
         }
+        .card:hover .logo-vitalis {
+          transform: translateY(-10px) rotate(6deg) scale(1.06);
+        }
         .card:hover .ontario-mark {
           transform: rotate(360deg);
         }
@@ -308,6 +327,9 @@
       }
       .card:focus-visible .logo-ontario {
         transform: translateY(-8px) scale(1.04);
+      }
+      .card:focus-visible .logo-vitalis {
+        transform: translateY(-10px) rotate(6deg) scale(1.06);
       }
       .card:focus-visible .ontario-mark {
         transform: rotate(360deg);
@@ -376,6 +398,7 @@
         .folder-badge,
         .logo-blinkle,
         .logo-ontario,
+        .logo-vitalis,
         .ontario-mark {
           transition: none;
         }
@@ -412,6 +435,14 @@
             <div class="card-text">
               <h2 class="card-title">Blinkle AI</h2>
               <p class="card-sub">AI · Landing Page Redesign · Onboarding</p>
+            </div>
+          </a>
+
+          <a class="card card--vitalis" href="projects/vitalis.html" draggable="false">
+            <img class="logo-vitalis" src="images/home/logo-vitalis.png" alt="" draggable="false" />
+            <div class="card-text">
+              <h2 class="card-title">Vitalis</h2>
+              <p class="card-sub">UI detailing · Designathon</p>
             </div>
           </a>
 

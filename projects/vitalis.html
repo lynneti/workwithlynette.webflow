@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vitalis · Lynette Shen</title>
+    <meta content="Vitalis · Lynette Shen" property="og:title" />
+    <meta content="Vitalis · Lynette Shen" property="twitter:title" />
+    <meta content="UI detailing · Designathon" name="description" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link href="../images/favicon.svg" rel="shortcut icon" type="image/x-icon" />
+    <link href="../images/webclip.png" rel="apple-touch-icon" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      /* Vitalis — same layout and styles as generative-plugins.html (880px column, Inter, black accents). */
+      :root {
+        --col: 880px;
+        --text: #1a1a1a;
+        --muted: #4d4d4d;
+        --label: #666;
+        --rule: #d9d9d9;
+      }
+
+      @view-transition {
+        navigation: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background: #fff;
+      }
+
+      body {
+        color: var(--text);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 18px;
+        -webkit-font-smoothing: antialiased;
+        font-synthesis: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .cs {
+        width: min(var(--col), 100% - 32px);
+        margin-inline: auto;
+        padding: 96px 0 202px;
+      }
+
+      .back {
+        position: absolute;
+        top: 36px;
+        left: max(16px, (100% - var(--col)) / 2);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 24px;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .back:hover,
+      .back:focus-visible {
+        color: #000;
+      }
+      .back span {
+        transition: transform 0.25s ease;
+      }
+      .back:hover span {
+        transform: translateX(-3px);
+      }
+
+      /* ---- Headings & text ---- */
+      h1 {
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 48px;
+      }
+      h2 {
+        margin-top: 75px;
+        color: #000;
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 43px;
+      }
+      p {
+        margin-top: 18px;
+      }
+      .lede {
+        margin-top: 17px;
+        color: var(--muted);
+        font-size: 15.9px;
+        line-height: 24px;
+      }
+
+      /* ---- Meta row ---- */
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 25px;
+        padding-top: 28px;
+        border-top: 1px solid var(--rule);
+        text-align: center;
+      }
+      .meta dt {
+        color: var(--label);
+        font-size: 10.5px;
+        line-height: 14px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .meta dd {
+        line-height: 24px;
+      }
+      .meta dt + dd {
+        margin-top: 1px;
+      }
+
+      /* ---- Overview ---- */
+      .question {
+        margin-top: 29px;
+        padding: 4px 0 4px 22px;
+        border-left: 3px solid #000;
+      }
+      .question p {
+        margin-top: 0;
+        font-size: 19.9px;
+        line-height: 25px;
+      }
+      .question + p {
+        margin-top: 31px;
+      }
+
+      /* "work in progress" tag */
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        margin-top: 32px;
+        padding: 8px 16px;
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        font-size: 14px;
+        line-height: 18px;
+      }
+      .status::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #f5a524;
+      }
+
+      .shot {
+        margin-top: 30px;
+      }
+      .status + .shot {
+        margin-top: 48px;
+      }
+      .shot img {
+        width: 100%;
+      }
+
+      /* ---- Narrow screens ---- */
+      @media (max-width: 720px) {
+        .cs {
+          padding-top: 72px;
+          padding-bottom: 120px;
+        }
+        .back {
+          top: 24px;
+        }
+        h1 {
+          font-size: 32px;
+          line-height: 38px;
+        }
+        h2 {
+          margin-top: 64px;
+          font-size: 28px;
+          line-height: 34px;
+        }
+        .meta {
+          grid-template-columns: repeat(2, 1fr);
+          row-gap: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="back" href="../index.html"><span aria-hidden="true">←</span> Back</a>
+
+    <main class="cs">
+      <h1>Vitalis</h1>
+      <p class="lede">UI detailing · Designathon</p>
+
+      <dl class="meta">
+        <div>
+          <dt>Role</dt>
+          <dd>Interface Design Lead</dd>
+        </div>
+        <div>
+          <dt>Collaborator</dt>
+          <dd>Cathy Yin (Branding)</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>3 days</dd>
+          <dd>Designathon</dd>
+          <dd>October 2025</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>Figma Design</dd>
+          <dd>FigJam</dd>
+          <dd>Google Docs</dd>
+        </div>
+      </dl>
+
+      <section class="overview">
+        <h2>Overview</h2>
+        <blockquote class="question">
+          <p>How might we support patients with chronic conditions throughout their life, starting even before diagnosis?</p>
+        </blockquote>
+        <p>
+          We knew our solution had to be user-friendly and encouraging, while dynamically adapting to each new test result.
+          All while providing solutions to book care, track results, and understand their health benefits tied to Sun Life in
+          one place.
+        </p>
+
+        <p class="status">This work is in progress</p>
+
+        <figure class="shot">
+          <img
+            src="../images/vitalis/vital-1.png"
+            width="1520"
+            height="1140"
+            alt="Vitalis overview: the Vitalis logo surrounded by feature tiles — community Support Hub, specialist recommendations, home screen, health benefits, Log Vitals on a smartwatch and the Vitals Stack card"
+          />
+        </figure>
+        <figure class="shot">
+          <img
+            src="../images/vitalis/vital-2.png"
+            width="2039"
+            height="1080"
+            alt="Three Vitalis phone screens: the home overview with test results and Autobook, the Sun Life benefits trial offer, and the community Support Hub feed"
+            loading="lazy"
+          />
+        </figure>
+        <figure class="shot">
+          <img
+            src="../images/vitalis/vital-3.png"
+            width="2039"
+            height="1080"
+            alt="Vitalis details: Log Vitals on a smartwatch, an Endometriosis status card, and a community post recommending a family doctor with Use Autobook"
+            loading="lazy"
+          />
+        </figure>
+        <figure class="shot">
+          <img
+            src="../images/vitalis/vital-4.webp"
+            width="2039"
+            height="1080"
+            alt="Vitalis poster: 1 minute could change how you feel next week, with a QR code and the four Vitalis mascots"
+            loading="lazy"
+          />
+        </figure>
+      </section>
+    </main>
+  </body>
+</html>
